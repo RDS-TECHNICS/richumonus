@@ -1,10 +1,16 @@
 import os, uuid, time, requests
 from pathlib import Path
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify, render_template, send_from_directory
 from dotenv import load_dotenv
 
 load_dotenv()
 app = Flask(__name__)
+@app.route('/google5a88c55bf27912db.html')
+def google_verification():
+    return send_from_directory(
+        os.path.dirname(os.path.abspath(__file__)),
+        'google5a88c55bf27912db.html'
+    )
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
