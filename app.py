@@ -5,6 +5,15 @@ from dotenv import load_dotenv
 
 load_dotenv()
 app = Flask(__name__)
+@app.route('/sitemap.xml')
+def sitemap():
+    return send_from_directory('.', 'sitemap.xml',
+                               mimetype='application/xml')
+
+@app.route('/robots.txt')
+def robots():
+    return send_from_directory('.', 'robots.txt',
+                               mimetype='text/plain')
 @app.route('/google5a88c55bf27912db.html')
 def google_verification():
     return send_from_directory(
