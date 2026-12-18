@@ -339,7 +339,7 @@ function nextVideo() {
 
 
     video.src =
-        `videos/${currentVideo}.mp4`;
+        `/static/videos/${currentVideo}.mp4`;
 
 
     video.load();
